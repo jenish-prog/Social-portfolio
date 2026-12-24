@@ -511,7 +511,6 @@
     email: "jenish112005@gmail.com",
     linkedin: "https://www.linkedin.com/in/jenish-s-4aa3692b5/",
     instagram: "https://www.instagram.com/jenish_.tech/",
-    substack: "https://substack.com/@jenishs1",
     location: "Tamil Nadu, India, Earth",
   };
 
@@ -1539,7 +1538,6 @@
     const c = state.contactInfo;
     const liUrl = safeUrl(c.linkedin);
     const igUrl = safeUrl(c.instagram);
-    const ssUrl = safeUrl(c.substack);
 
     const channelsHtml = `
         <div class="contact-list">
@@ -1557,11 +1555,6 @@
             <span class="contact-key">Instagram</span>
             ${igUrl ? `<a class="contact-val" href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.instagram.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : `<span class="contact-val">${escapeHtml(c.instagram)}</span>`}
             <button type="button" class="contact-copy-btn" data-copy="${escapeHtml(c.instagram)}">Copy</button>
-          </div>
-          <div class="contact-row">
-            <span class="contact-key">Substack</span>
-            ${ssUrl ? `<a class="contact-val" href="${escapeHtml(ssUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.substack.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : `<span class="contact-val">${escapeHtml(c.substack)}</span>`}
-            <button type="button" class="contact-copy-btn" data-copy="${escapeHtml(c.substack)}">Copy</button>
           </div>
           <div class="contact-row">
             <span class="contact-key">Location</span>
