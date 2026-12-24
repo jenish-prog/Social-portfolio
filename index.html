@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>-jenish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <!-- Home View: Folders Grid -->
+    <section id="home-view" class="view is-visible" aria-label="Saved folders overview">
+      <header class="app-header">
+        <h1 class="app-title">-jenish</h1>
+      </header>
+
+      <!-- Inline Search Bar (toggled from bottom nav) -->
+      <div id="search-bar" class="search-bar" hidden>
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/>
+          <path d="m16 16 4 4"/>
+        </svg>
+        <input id="search-input" type="search" class="search-input" placeholder="Search folders or items" autocomplete="off">
+        <button type="button" id="clear-search" class="icon-btn" aria-label="Close search">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="folders-grid" class="folders-grid" aria-live="polite"></div>
+
+      <div id="home-empty" class="empty-state" hidden>
+        <p class="empty-title">No matching folders</p>
+        <p class="empty-copy">Try another search term or create a new folder</p>
+        <button type="button" id="empty-add-folder" class="btn-primary">New folder</button>
+      </div>
+    </section>
+
+    <!-- In-Page Folder Open View -->
+    <section id="folder-view" class="view folder-view" hidden aria-label="Open folder">
+      <div class="folder-view-topbar">
+        <button type="button" id="back-to-saved" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 3L5 8l5 5"/>
+          </svg>
+          <span>Back</span>
+        </button>
+      </div>
+
+      <!-- Physical Open Folder Banner -->
+      <div id="open-folder-banner" class="open-folder-banner">
+        <div class="banner-tab" aria-hidden="true"></div>
+        <div class="banner-body">
+          <div class="banner-text">
+            <h1 id="open-folder-title" class="open-folder-title"></h1>
+            <p id="open-folder-meta" class="open-folder-meta"></p>
+          </div>
+          <div id="open-folder-badge" class="banner-badge" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Filter Chips -->
+      <div id="item-filters" class="filter-row" role="tablist" aria-label="Filter items">
+        <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-chip" data-filter="note" role="tab" aria-selected="false">Notes</button>
+        <button type="button" class="filter-chip" data-filter="link" role="tab" aria-selected="false">Links</button>
+        <button type="button" class="filter-chip" data-filter="photo" role="tab" aria-selected="false">Snapshots</button>
+      </div>
+
+      <!-- Items Grid -->
+      <div id="items-grid" class="items-grid"></div>
+
+      <!-- Unique Zine / Editorial Blog Layout (used inside "About me") -->
+      <div id="zine-view" class="zine-view" hidden></div>
+
+      <!-- Multi-post Blog Library & Reader (used inside "Blog") -->
+      <div id="blog-view" class="blog-view" hidden></div>
+
+      <!-- Projects Showcase: Hardware / Software / AI (used inside "Projects") -->
+      <div id="projects-view" class="projects-view" hidden></div>
+
+      <!-- My Gear Showcase (used inside "My gear") -->
+      <div id="gear-view" class="gear-view" hidden></div>
+
+      <!-- Contact Directory & Note Card (used inside "Contact") -->
+      <div id="contact-view" class="contact-view" hidden></div>
+
+      <div id="folder-empty" class="empty-state" hidden>
+        <p class="empty-title">No items in this folder yet</p>
+        <p class="empty-copy">Save a note, link, or snapshot to start collecting</p>
+        <button type="button" id="empty-add-item" class="btn-primary">Add first item</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Folder Modal -->
+  <div id="add-folder-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="add-folder-title">
+      <div class="modal-header">
+        <h2 id="add-folder-title" class="modal-title">New folder</h2>
+        <button type="button" class="icon-btn modal-close" data-close="add-folder-modal" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="add-folder-form" class="modal-form" novalidate>
+        <div class="preview-stage" aria-hidden="true">
+          <div id="new-folder-preview" class="folder mini-preview"></div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Folder name</span>
+          <input id="new-folder-name" type="text" class="field-input" maxlength="28" placeholder="Travel ideas" required autocomplete="off">
+          <span id="folder-name-error" class="field-error" hidden>Enter a folder name</span>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Color</span>
+          <div id="color-picker" class="color-picker" role="radiogroup" aria-label="Folder color"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Tab side</span>
+          <div class="segmented" role="radiogroup" aria-label="Folder tab side">
+            <button type="button" class="seg-btn is-active" data-tab-side="right" role="radio" aria-checked="true">Right</button>
+            <button type="button" class="seg-btn" data-tab-side="left" role="radio" aria-checked="false">Left</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close="add-folder-modal">Cancel</button>
+          <button type="submit" class="btn-primary">Create folder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Item Modal -->
+  <div id="add-item-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="add-item-title">
+      <div class="modal-header">
+        <h2 id="add-item-title" class="modal-title">Add item</h2>
+        <button type="button" class="icon-btn modal-close" data-close="add-item-modal" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="add-item-form" class="modal-form" novalidate>
+        <div class="field">
+          <span class="field-label">Type</span>
+          <div class="segmented" id="item-type-group" role="radiogroup" aria-label="Item type">
+            <button type="button" class="seg-btn is-active" data-item-type="note" role="radio" aria-checked="true">Note</button>
+            <button type="button" class="seg-btn" data-item-type="link" role="radio" aria-checked="false">Link</button>
+            <button type="button" class="seg-btn" data-item-type="photo" role="radio" aria-checked="false">Snapshot</button>
+          </div>
+        </div>
+
+        <div class="field" id="item-track-field" hidden>
+          <span class="field-label">Track</span>
+          <div class="segmented" id="item-track-group" role="radiogroup" aria-label="Project track">
+            <button type="button" class="seg-btn is-active" data-project-track="Hardware" role="radio" aria-checked="true">Hardware</button>
+            <button type="button" class="seg-btn" data-project-track="Software" role="radio" aria-checked="false">Software</button>
+            <button type="button" class="seg-btn" data-project-track="AI" role="radio" aria-checked="false">AI</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input id="new-item-title" type="text" class="field-input" maxlength="60" placeholder="Short title" required autocomplete="off">
+          <span id="item-title-error" class="field-error" hidden>Enter a title</span>
+        </label>
+
+        <label class="field" id="item-body-field">
+          <span class="field-label" id="item-body-label">Note</span>
+          <textarea id="new-item-body" class="field-input field-textarea" rows="3" maxlength="320" placeholder="Write something worth keeping"></textarea>
+        </label>
+
+        <label class="field" id="item-url-field" hidden>
+          <span class="field-label">URL</span>
+          <input id="new-item-url" type="url" class="field-input" placeholder="https://example.com" autocomplete="off">
+          <span id="item-url-error" class="field-error" hidden>Enter a valid http or https link</span>
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close="add-item-modal">Cancel</button>
+          <button type="submit" class="btn-primary">Save item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quiet Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Floating Bottom Social Dock -->
+  <nav class="bottom-nav-wrap" aria-label="Social links">
+    <div class="nav-pill">
+      <a class="nav-btn" href="https://www.instagram.com/jenish_.tech/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a class="nav-btn" href="https://substack.com/@jenishs1" target="_blank" rel="noopener noreferrer" aria-label="Substack" title="Substack">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="4" y="3.5" width="16" height="2.4" rx="0.6"/>
+          <rect x="4" y="7.8" width="16" height="2.4" rx="0.6"/>
+          <path d="M4 12.2h16v8.3l-8-4.5-8 4.5v-8.3Z"/>
+        </svg>
+      </a>
+      <a class="nav-btn" href="https://www.linkedin.com/in/jenish-s-4aa3692b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.5 8.5a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8ZM4.9 10h3.2v9.5H4.9V10Zm5.2 0h3.1v1.3h.1c.4-.8 1.5-1.6 3.1-1.6 3.3 0 3.9 2.2 3.9 5v4.8h-3.2v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-3.2V10Z"/>
+        </svg>
+      </a>
+      <a class="nav-btn" href="https://www.youtube.com/@JenishProg" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.6 7.4a2.7 2.7 0 0 0-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.4C2 9.1 2 12 2 12s0 2.9.4 4.6a2.7 2.7 0 0 0 1.9 1.9C6 19 12 19 12 19s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.6.4-4.6s0-2.9-.4-4.6ZM10.1 15V9l5.2 3-5.2 3Z"/>
+        </svg>
+      </a>
+    </div>
+
+    <button type="button" id="reset-demo-btn" class="profile-avatar" title="Back to home" aria-label="Back to home">
+      <img src="assets/portrait.png" alt="Jenish avatar">
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

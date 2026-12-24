@@ -1,0 +1,523 @@
+:root {
+  --bg: #faf9f6;
+  --grid-line: #ebe8e1;
+  --surface: #ffffff;
+  --surface-subtle: #f2eee6;
+  --border: rgba(22, 21, 19, 0.08);
+  --border-strong: rgba(22, 21, 19, 0.14);
+  --ink-primary: #171614;
+  --ink-secondary: #4f4a42;
+  --ink-muted: #706a60;
+  --accent: #1f8a5b;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px) 64px;
+}
+
+/* Quiet Top Bar (56px, hairline rule only) */
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: clamp(32px, 5vw, 48px);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px 0 4px;
+  margin-left: -4px;
+  border-radius: 8px;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.back-link:hover {
+  color: var(--ink-primary);
+  background: rgba(22, 21, 19, 0.04);
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.track-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.track-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.star-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 150ms var(--ease), background-color 150ms var(--ease), transform 140ms var(--ease);
+}
+
+.star-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(22, 21, 19, 0.05);
+}
+
+.star-btn:active {
+  transform: scale(0.95);
+}
+
+.star-btn.is-starred {
+  color: #c26d04;
+}
+
+/* Main Case Study */
+.project-main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 64px);
+  animation: fade-rise 320ms var(--ease) both;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Asymmetric Split Hero — balances title & studio image on first screen */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: 48px;
+  }
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow-status {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.project-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4.8vw, 56px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.project-lead {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 40ch;
+}
+
+/* Quiet single-row stack list */
+.stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.stack-tag {
+  height: 28px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-primary);
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--ink-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 150ms var(--ease);
+}
+
+.hero-link:hover {
+  background: #2f2c27;
+}
+
+.hero-spec-inline {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+}
+
+.hero-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spec-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.spec-val {
+  font-weight: 500;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Framed Hero Photo (clean bezel, no thick white box padding) */
+.hero-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.media-btn {
+  width: 100%;
+  display: block;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d0e0f;
+  box-shadow: 0 16px 40px rgba(22, 21, 19, 0.14);
+  cursor: zoom-in;
+}
+
+.media-btn img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  transition: transform 320ms var(--ease);
+}
+
+.media-btn:hover img {
+  transform: scale(1.015);
+}
+
+.media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.media-caption-action {
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+/* Secondary Details Band (balanced 2-column, zero orphan slots) */
+.details-band {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .details-band.has-detail-media {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 48px;
+  }
+
+  .details-band.no-detail-media {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+
+.detail-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-figure .media-btn {
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(22, 21, 19, 0.1);
+}
+
+.detail-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.overview-copy {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+}
+
+/* Clean hairline highlight rows (no card soup) */
+.highlights-list {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.highlights-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.highlight-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal Prev / Next Pager (hairline typography, no card boxes) */
+.pager {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  color: var(--ink-primary);
+  text-decoration: none;
+  max-width: 48%;
+  transition: opacity 150ms var(--ease);
+}
+
+.pager-link:hover {
+  opacity: 0.68;
+}
+
+.pager-link.is-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.pager-dir {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.pager-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 19, 17, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #171614;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.lightbox-frame {
+  max-width: min(92vw, 960px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.lightbox-frame img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 12px;
+}
+
+.lightbox-frame figcaption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #ebe8e1;
+}
+
+/* Visible keyboard focus */
+.back-link:focus-visible,
+.star-btn:focus-visible,
+.media-btn:focus-visible,
+.hero-link:focus-visible,
+.pager-link:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .media-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .pager-link {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-main {
+    animation: none;
+  }
+  .media-btn img {
+    transition: none;
+  }
+}

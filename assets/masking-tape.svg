@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 54" width="360" height="108">
+  <defs>
+    <!-- Subtle crepe-paper fiber texture -->
+    <filter id="tape-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18 0.85" numOctaves="3" seed="7" result="noise"/>
+      <feColorMatrix type="matrix" values="
+        0.08 0 0 0 0.82
+        0.07 0 0 0 0.77
+        0.05 0 0 0 0.65
+        0    0 0 0.16 0" in="noise" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="atop"/>
+    </filter>
+    <!-- Warm translucent adhesive gradient -->
+    <linearGradient id="tape-base" x1="0%" y1="0%" x2="100%" y2="8%">
+      <stop offset="0%" stop-color="#e9dfc4" stop-opacity="0.72"/>
+      <stop offset="18%" stop-color="#f2ead4" stop-opacity="0.8"/>
+      <stop offset="48%" stop-color="#ebe1c6" stop-opacity="0.76"/>
+      <stop offset="78%" stop-color="#f4ecd8" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#e6dac0" stop-opacity="0.7"/>
+    </linearGradient>
+    <!-- Subtle diagonal wrinkle sheen -->
+    <linearGradient id="tape-wrinkle-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#b8a886" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#b8a886" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="torn-shape">
+      <path d="M5 3
+               L22 2.4 L48 3.2 L74 2.1 L106 3.1 L138 2.2 L162 3.3 L175 2.5
+               L177 7 L173 11 L178 16 L174 22 L179 28 L173 34 L177 40 L174 46 L176 50
+               L156 51.4 L126 50.2 L94 51.6 L62 50.1 L30 51.5 L6 50.4
+               L2 46 L6 41 L1 35 L5 29 L2 23 L7 17 L3 11 L6 7 Z"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#torn-shape)">
+    <rect x="0" y="0" width="180" height="54" fill="url(#tape-base)"/>
+    <rect x="0" y="0" width="180" height="54" fill="#e9dfc3" opacity="0.18" filter="url(#tape-grain)"/>
+    <!-- Wrinkle creases -->
+    <polygon points="34,0 56,0 44,54 22,54" fill="url(#tape-wrinkle-1)"/>
+    <polygon points="108,0 132,0 144,54 120,54" fill="url(#tape-wrinkle-1)" opacity="0.8"/>
+    <!-- Delicate adhesive edge highlights -->
+    <line x1="0" y1="3" x2="180" y2="3" stroke="#fffdf7" stroke-opacity="0.45" stroke-width="1"/>
+    <line x1="0" y1="50.5" x2="180" y2="50.5" stroke="#a69779" stroke-opacity="0.22" stroke-width="1"/>
+    <!-- Faint torn edge darkening -->
+    <path d="M5 3 L6 7 L3 11 L7 17 L2 23 L5 29 L1 35 L6 41 L2 46 L6 50.4" fill="none" stroke="#fffaf0" stroke-opacity="0.45" stroke-width="1.2"/>
+    <path d="M175 2.5 L177 7 L173 11 L178 16 L174 22 L179 28 L173 34 L177 40 L174 46 L176 50" fill="none" stroke="#fffaf0" stroke-opacity="0.45" stroke-width="1.2"/>
+  </g>
+</svg>
